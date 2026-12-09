@@ -122,8 +122,8 @@ def test_setup_wizard_minimax_preset_defaults_to_flash_and_global_region(monkeyp
 
     assert saved["llm"]["provider"] == "minimax"
     assert saved["llm"]["model_id"] == "MiniMax-M3.1-Flash"
-    assert setup_wizard._PROVIDER_PRESETS["minimax"]["model_ids"] == ["MiniMax-M3.1-Flash", "MiniMax-M3"]
-    assert "Available models: MiniMax-M3.1-Flash, MiniMax-M3" in capsys.readouterr().out
+    assert setup_wizard._PROVIDER_PRESETS["minimax"]["model_ids"] == ["MiniMax-M3.1-Flash", "MiniMax-M4", "MiniMax-M3"]
+    assert "Available models: MiniMax-M3.1-Flash, MiniMax-M4, MiniMax-M3" in capsys.readouterr().out
     assert saved["llm"]["api_base"] == "https://api.minimax.io/v1"
     assert saved["llm"]["region"] == "global_en"
 
@@ -168,6 +168,7 @@ def test_setup_wizard_minimax_preset_china_region_selects_cn_endpoint(monkeypatc
 @pytest.mark.parametrize(
     ("current_provider", "current_model", "entered_model", "expected_model"),
     [
+        ("minimax", "MiniMax-M4", "", "MiniMax-M4"),
         ("minimax", "MiniMax-M3", "", "MiniMax-M3"),
         ("minimax", "custom-model", "", "custom-model"),
         ("custom", "custom-model", "", "MiniMax-M3.1-Flash"),

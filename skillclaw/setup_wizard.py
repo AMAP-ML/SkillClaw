@@ -26,7 +26,7 @@ _PROVIDER_PRESETS = {
     "minimax": {
         "api_base": "https://api.minimax.io/v1",
         "model_id": "MiniMax-M3.1-Flash",
-        "model_ids": ["MiniMax-M3.1-Flash", "MiniMax-M3"],
+        "model_ids": ["MiniMax-M3.1-Flash", "MiniMax-M4", "MiniMax-M3"],
         "regions": {
             "global_en": "https://api.minimax.io/v1",
             "cn_zh": "https://api.minimaxi.com/v1",
